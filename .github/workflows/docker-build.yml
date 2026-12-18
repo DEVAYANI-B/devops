@@ -1,0 +1,23 @@
+
+name: Node.js Docker CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./my-first-app
+          push: false
+          tags: my-first-app:latest
